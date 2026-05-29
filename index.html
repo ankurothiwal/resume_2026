@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankur Othiwal - Brand Strategy & Growth</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        electric: '#0052FF',
+                        cgreen: '#00C853',
+                        dark: '#0f172a',
+                        graytext: '#475569'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Website Styles */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0052FF 0%, #00C853 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 82, 255, 0.1), 0 10px 10px -5px rgba(0, 82, 255, 0.04);
+            border-color: rgba(0, 82, 255, 0.2);
+        }
+
+        .timeline-dot {
+            transition: all 0.3s ease;
+        }
+        .group:hover .timeline-dot {
+            background-color: #0052FF;
+            transform: scale(1.2);
+            box-shadow: 0 0 0 4px rgba(0, 82, 255, 0.2);
+        }
+
+        /* Print-specific styles */
+        @media print {
+            body { background-color: white !important; color: black !important; }
+            .no-print { display: none !important; }
+            .print-break-inside-avoid { break-inside: avoid; }
+            section { padding: 10px 0 !important; margin: 0 !important; min-height: auto !important; }
+            .card-hover { box-shadow: none !important; border: none !important; transform: none !important; padding: 0 !important; margin-bottom: 20px !important; }
+            .gradient-text { background: none !important; -webkit-text-fill-color: #0052FF !important; }
+            .blob-bg { display: none !important; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-dark antialiased selection:bg-electric selection:text-white relative overflow-x-hidden">
+
+    <nav class="glass-nav fixed w-full top-0 z-50 no-print transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="font-extrabold text-2xl tracking-tighter text-dark hover:text-electric transition-colors">
+                    AO<span class="text-electric">.</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-sm font-semibold text-graytext hover:text-electric transition-colors">About</a>
+                    <a href="#experience" class="text-sm font-semibold text-graytext hover:text-electric transition-colors">Experience</a>
+                    <a href="#skills" class="text-sm font-semibold text-graytext hover:text-electric transition-colors">Skills & Tools</a>
+                    <a href="#education" class="text-sm font-semibold text-graytext hover:text-electric transition-colors">Education</a>
+                </div>
+                <a href="mailto:ankurothiwal05@gmail.com" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white bg-dark hover:bg-electric rounded-full transition-colors shadow-lg hover:shadow-electric/30">
+                    Contact Me
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative pt-20">
+        <!-- Abstract Background Blobs -->
+        <div class="absolute top-0 inset-x-0 w-full h-[600px] overflow-hidden -z-10 blob-bg opacity-40">
+            <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-electric/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+            <div class="absolute top-[20%] right-[-5%] w-96 h-96 bg-cgreen/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-32 left-[20%] w-96 h-96 bg-blue-300/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+        </div>
+
+        <section id="about" class="max-w-6xl mx-auto px-6 lg:px-8 pt-20 pb-16 md:pt-32 md:pb-24 flex flex-col justify-center animate-fade-in-up">
+            <div class="max-w-4xl">
+                <h1 class="text-5xl md:text-7xl font-black tracking-tight text-dark mb-4 uppercase leading-[1.1]">
+                    Ankur <br class="hidden md:block"/><span class="gradient-text">Othiwal</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-8 max-w-3xl leading-snug">
+                    Brand Strategy & Growth Marketing Leader <span class="text-electric mx-2">|</span> D2C & Consumer Tech
+                </h2>
+                
+                <div class="flex flex-wrap gap-4 md:gap-6 text-sm md:text-base font-medium text-graytext mb-12">
+                    <a href="mailto:ankurothiwal05@gmail.com" class="flex items-center gap-2 hover:text-electric transition-colors bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
+                        <svg class="w-5 h-5 text-cgreen" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        ankurothiwal05@gmail.com
+                    </a>
+                    <a href="tel:+919810377038" class="flex items-center gap-2 hover:text-electric transition-colors bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
+                        <svg class="w-5 h-5 text-cgreen" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        +91 98103 77038
+                    </a>
+                    <a href="https://www.linkedin.com/in/ankurothiwal/" target="_blank" class="flex items-center gap-2 hover:text-electric transition-colors bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
+                        <svg class="w-5 h-5 text-cgreen" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        linkedin.com/in/ankurothiwal
+                    </a>
+                    <span class="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
+                        <svg class="w-5 h-5 text-cgreen" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Delhi, India
+                    </span>
+                </div>
+
+                <div class="bg-white/80 backdrop-blur-md border border-gray-200/60 p-6 md:p-8 rounded-2xl shadow-xl shadow-gray-200/50 relative overflow-hidden">
+                    <div class="absolute left-0 top-0 w-1.5 h-full bg-electric"></div>
+                    <p class="text-lg md:text-xl text-graytext leading-relaxed">
+                        Brand strategist and growth operator with 7+ years building marketing functions from scratch. Delivered end-to-end GTM strategy, brand architecture, and integrated campaign execution for global brands including <strong class="text-dark">Google, Dell, Vivo, OnePlus, AMD, and HPE</strong>. Built a 50K+ community and full-stack growth engine at a leading angel investor network. Combines strategic positioning, data-driven decision-making, and creative direction — equally comfortable owning the brief and delivering the outcome. Targeting high-growth startups where brand and growth can be owned, not managed.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-6 lg:px-8 mb-24 relative z-10 print-break-inside-avoid">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center hover:-translate-y-2 transition-transform duration-300">
+                    <span class="text-3xl md:text-4xl font-black text-electric mb-1">7+</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest text-center">Years<br>Experience</span>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center hover:-translate-y-2 transition-transform duration-300">
+                    <span class="text-3xl md:text-4xl font-black text-electric mb-1">125+</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest text-center">Projects<br>Led</span>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center hover:-translate-y-2 transition-transform duration-300">
+                    <span class="text-3xl md:text-4xl font-black text-cgreen mb-1">50K+</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest text-center">Community<br>Built</span>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center hover:-translate-y-2 transition-transform duration-300">
+                    <span class="text-3xl md:text-4xl font-black text-electric mb-1">6M+</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest text-center">Organic<br>Impressions</span>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center hover:-translate-y-2 transition-transform duration-300">
+                    <span class="text-3xl md:text-4xl font-black text-cgreen mb-1">50x</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest text-center">Follower<br>Growth</span>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center hover:-translate-y-2 transition-transform duration-300">
+                    <span class="text-3xl md:text-4xl font-black text-electric mb-1">20.8%</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest text-center">Campaign<br>ROI</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="max-w-6xl mx-auto px-6 lg:px-8 mb-24 pt-10">
+            <div class="flex items-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-dark tracking-tight uppercase mr-6">Experience</h2>
+                <div class="h-[2px] bg-gray-200 flex-grow"></div>
+            </div>
+
+            <div class="relative border-l-2 border-gray-200 ml-3 md:ml-6 space-y-12">
+                
+                <!-- Job 1 -->
+                <div class="group relative pl-8 md:pl-12 print-break-inside-avoid">
+                    <div class="timeline-dot absolute w-5 h-5 bg-white border-4 border-gray-200 rounded-full -left-[11px] top-2"></div>
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-electric to-cgreen opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="flex flex-col xl:flex-row xl:justify-between xl:items-start mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-dark mb-1">Manager — Brand Strategy</h3>
+                                <div class="text-lg font-medium text-graytext flex items-center flex-wrap gap-2">
+                                    <svg class="w-5 h-5 text-cgreen hidden sm:block" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+                                    Shobiz Experiential Communications <span class="text-sm font-normal text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">(Havas Group)</span>
+                                </div>
+                            </div>
+                            <span class="inline-block mt-3 xl:mt-0 px-4 py-1.5 bg-blue-50 text-electric font-bold text-sm rounded-full border border-blue-100">
+                                Jun 2023 — Present
+                            </span>
+                        </div>
+                        <p class="text-dark font-medium mb-4 pb-4 border-b border-gray-100">Own brand strategy, GTM planning, and integrated campaign development for a portfolio of global enterprise clients across consumer tech, electronics, energy, and FMCG — within Havas Group's flagship experiential practice.</p>
+                        <ul class="space-y-3 text-graytext">
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Developed positioning frameworks and marketing strategies for integrated product launches and brand campaigns across Dell, OnePlus, Vivo, Schneider Electric, AMD, Delta Electronics, Audi, Havells, Google, YouTube, and HPE — translating business briefs into audience-first narratives and multi-touchpoint campaign architectures.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Led concept-to-execution for experiential marketing campaigns, including brand launches, product unveils, and large-scale consumer and creator engagement programmes — designing the full audience journey, messaging hierarchy, and content framework before handing off to execution teams.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Drove creative direction across design, content, and digital production — overseeing visual communication, brand consistency, and storytelling alignment across 2D/3D, motion, and digital assets for every campaign.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Built and presented data-informed pitch strategies to C-suite and senior marketing stakeholders at global brands — integrating market research, consumer behaviour insights, competitive analysis, and emerging technology (AI, AR/VR) into high-conviction proposals.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Embedded AI tools and interactive technology into campaign ideation and rapid prototyping workflows — reducing concept development time and improving pitch quality significantly.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Operated as de facto team lead — managing cross-functional accountability across strategy, design, content, and client servicing teams to ensure on-time project delivery.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="group relative pl-8 md:pl-12 print-break-inside-avoid">
+                    <div class="timeline-dot absolute w-5 h-5 bg-white border-4 border-gray-200 rounded-full -left-[11px] top-2"></div>
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-electric to-cgreen opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="flex flex-col xl:flex-row xl:justify-between xl:items-start mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-dark mb-1">Marketing & Brand Lead</h3>
+                                <div class="text-lg font-medium text-graytext flex items-center flex-wrap gap-2">
+                                    <svg class="w-5 h-5 text-cgreen hidden sm:block" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+                                    We Founder Circle 
+                                </div>
+                                <div class="text-sm font-medium text-cgreen mt-1">Angel Investor Network — Ranked #1 by Times of India, 2022</div>
+                            </div>
+                            <span class="inline-block mt-3 xl:mt-0 px-4 py-1.5 bg-blue-50 text-electric font-bold text-sm rounded-full border border-blue-100">
+                                Feb 2021 — Jun 2023
+                            </span>
+                        </div>
+                        <ul class="space-y-3 text-graytext">
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Joined as Social Media Manager; grew into owning the entire brand, marketing, and growth function for WFC and its sub-brands within 18 months.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Grew WFC's brand presence 50x organically — building a 50K+ community of startup enthusiasts and generating 6M+ organic impressions in under 2 years.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Ranked WFC among the top 5 most engaged Angel/VC accounts globally on LinkedIn through a content and community strategy built around the startup ecosystem.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Delivered ROI-positive lead generation: 500+ qualified investor leads for the Angel Investor Course at Rs. 1.5L budget, 20+ paid enrollments, 20.8% ROI.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Built and managed a full content production engine — covering social, video, newsletters, magazines, brand identity, event branding, and performance creative — scaling output 5x in FY 22-23.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Drove email marketing campaigns that consistently registered 60% of attendees for Pitch Day events; product newsletter reached 10K+ global investors and startup founders.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Led brand and marketing for 50+ events across India, UAE, Singapore, and Lisbon — including TiE Global Summit (Dubai & India), Web Summit Lisbon, and BNI Singapore.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Developed and executed marketing strategy, branding, and lead generation for 10+ WFC portfolio startups.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Introduced Trello, Jira, Confluence, and ClickUp to standardise project management across the team; managed a team of 7 marketing professionals.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="group relative pl-8 md:pl-12 print-break-inside-avoid">
+                    <div class="timeline-dot absolute w-5 h-5 bg-white border-4 border-gray-200 rounded-full -left-[11px] top-2"></div>
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover relative overflow-hidden">
+                        <div class="flex flex-col xl:flex-row xl:justify-between xl:items-start mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-dark mb-1">Digital Marketing Strategist</h3>
+                                <div class="text-lg font-medium text-graytext">Freelance — Early-Stage Startups</div>
+                            </div>
+                            <span class="inline-block mt-3 xl:mt-0 px-4 py-1.5 bg-blue-50 text-electric font-bold text-sm rounded-full border border-blue-100">
+                                May 2020 — Dec 2020
+                            </span>
+                        </div>
+                        <ul class="space-y-3 text-graytext">
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Onboarded 3 paying startup clients within 2 weeks; delivered social media strategy, brand identity, and lead generation.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Grew organic social impressions by 30% in 15 days for startup clients.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Job 4 -->
+                <div class="group relative pl-8 md:pl-12 print-break-inside-avoid">
+                    <div class="timeline-dot absolute w-5 h-5 bg-white border-4 border-gray-200 rounded-full -left-[11px] top-2"></div>
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover relative overflow-hidden">
+                        <div class="flex flex-col xl:flex-row xl:justify-between xl:items-start mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-dark mb-1">Co-founder & Marketing Lead</h3>
+                                <div class="text-lg font-medium text-graytext">Piofy Weddings <span class="text-sm font-normal text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">(Piofy Tech Pvt. Ltd.)</span></div>
+                            </div>
+                            <span class="inline-block mt-3 xl:mt-0 px-4 py-1.5 bg-blue-50 text-electric font-bold text-sm rounded-full border border-blue-100">
+                                Nov 2018 — Jan 2020
+                            </span>
+                        </div>
+                        <ul class="space-y-3 text-graytext">
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span class="font-semibold text-dark">Co-founded an online wedding planning platform while in 2nd year of college — managed operations, marketing, and vendor onboarding.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Onboarded 30+ hotel and banquet chains within 30 days, including Radisson, Country Inn, and Clarks Inn.</span></li>
+                            <li class="flex items-start"><span class="text-electric font-bold mr-3 mt-0.5">•</span><span>Organised 10+ weddings and corporate events across Delhi, Gurgaon, Bangalore, Agra, and Ghaziabad.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="skills" class="max-w-6xl mx-auto px-6 lg:px-8 mb-24 pt-10 print-break-inside-avoid">
+            <div class="bg-dark text-white rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                <!-- Abstract dark bg element -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-electric opacity-20 rounded-full mix-blend-screen filter blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+                
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight uppercase mb-8 relative z-10">Core Skills</h2>
+                <div class="flex flex-wrap gap-3 mb-12 relative z-10">
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Brand Strategy</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Growth Marketing</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">GTM Strategy</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Product Marketing</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Campaign Architecture</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Creative Direction</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Content Strategy</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Performance Marketing</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Community Building</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Stakeholder Mgmt</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Google & Meta Ads</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Email Marketing</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Agile / OKRs</span>
+                    <span class="px-4 py-2 bg-white/10 hover:bg-electric border border-white/20 hover:border-electric transition-all cursor-default rounded-lg text-sm md:text-base font-medium">Cross-functional Leadership</span>
+                    <span class="px-4 py-2 bg-cgreen text-dark border border-cgreen shadow-[0_0_15px_rgba(0,200,83,0.5)] hover:scale-105 transition-all cursor-default rounded-lg text-sm md:text-base font-bold">AI Tools & Tech</span>
+                </div>
+
+                <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight uppercase mb-6 relative z-10 text-gray-300">Tools & Platforms</h2>
+                <div class="flex flex-wrap gap-x-4 gap-y-3 text-base font-medium text-gray-400 relative z-10 items-center">
+                    <span class="hover:text-white transition-colors">Google Ads</span>
+                    <span class="text-gray-600">|</span>
+                    <span class="hover:text-white transition-colors">Meta Ads</span>
+                    <span class="text-gray-600">|</span>
+                    <span class="hover:text-white transition-colors">LinkedIn Ads</span>
+                    <span class="text-gray-600">|</span>
+                    <span class="hover:text-white transition-colors">Mailchimp</span>
+                    <span class="text-gray-600">|</span>
+                    <span class="hover:text-white transition-colors">ClickUp</span>
+                    <span class="text-gray-600">|</span>
+                    <span class="hover:text-white transition-colors">Jira</span>
+                    <span class="text-gray-600">|</span>
+                    <span class="hover:text-white transition-colors">Confluence</span>
+                    <span class="text-gray-600">|</span>
+                    <span class="hover:text-white transition-colors">Advanced Excel</span>
+                    <span class="text-gray-600">|</span>
+                    <span class="text-cgreen font-bold">AI tools</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="max-w-6xl mx-auto px-6 lg:px-8 mb-24 pt-10 print-break-inside-avoid">
+            <div class="flex items-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-dark tracking-tight uppercase mr-6">Education & Certifications</h2>
+                <div class="h-[2px] bg-gray-200 flex-grow"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Degrees -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm card-hover">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold text-dark">MBA</h4>
+                            <span class="px-3 py-1 bg-green-50 text-cgreen font-bold text-sm rounded-full">2023-2025</span>
+                        </div>
+                        <p class="text-graytext font-medium">University of Delhi (School of Open Learning)</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm card-hover">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold text-dark">BBA</h4>
+                            <span class="px-3 py-1 bg-blue-50 text-electric font-bold text-sm rounded-full">2016 – 2021</span>
+                        </div>
+                        <p class="text-graytext font-medium">Maharaja Agrasen Institute of Management Studies (GGSIP University)</p>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm h-full">
+                    <h4 class="text-lg font-bold text-dark uppercase tracking-wide border-b border-gray-100 pb-4 mb-6">Certifications</h4>
+                    <ul class="space-y-5">
+                        <li class="flex items-center group">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-electric mr-4 group-hover:scale-110 group-hover:bg-electric group-hover:text-white transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <span class="font-medium text-graytext group-hover:text-dark transition-colors">Google Project Management Professional Certificate</span>
+                        </li>
+                        <li class="flex items-center group">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-electric mr-4 group-hover:scale-110 group-hover:bg-electric group-hover:text-white transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <span class="font-medium text-graytext group-hover:text-dark transition-colors">Google Data Analytics Certificate</span>
+                        </li>
+                        <li class="flex items-center group">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-electric mr-4 group-hover:scale-110 group-hover:bg-electric group-hover:text-white transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <span class="font-medium text-graytext group-hover:text-dark transition-colors">Advanced Internet Marketing Training (DIDM)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-12 mt-12 no-print">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0 text-center md:text-left">
+                <h2 class="text-2xl font-black tracking-tight text-dark uppercase">Ankur Othiwal</h2>
+                <p class="text-graytext text-sm mt-1">Brand Strategy & Growth Marketing</p>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="mailto:ankurothiwal05@gmail.com" class="text-gray-400 hover:text-electric transition-colors">
+                    <span class="sr-only">Email</span>
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/ankurothiwal/" target="_blank" class="text-gray-400 hover:text-electric transition-colors">
+                    <span class="sr-only">LinkedIn</span>
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-1.85 0-2.68 1.02-3.14 1.73v-1.46h-2.9v8.29h2.9v-4.63c0-1.25.24-2.46 1.78-2.46 1.52 0 1.54 1.44 1.54 2.54v4.55h2.98zM6.5 7.14c1 0 1.8.8 1.8 1.8 0 .98-.8 1.8-1.8 1.8-1 0-1.8-.8-1.8-1.8 0-1 .8-1.8 1.8-1.8m1.5 11.36h-3v-8.3h3v8.3z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
